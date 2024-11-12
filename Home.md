@@ -24,7 +24,8 @@ oc patch serviceaccount default \
 ## 5. Verify Access to Private Images
 Verify the pull secret is correctly configured by running a test pod that pulls an image from the private registry in the target namespace.
 ```
-oc run test-pod --image=<private-registry>/test-image:latest -n <your-namespace> --restart=Never --image-pull-policy=Always
+oc run test-pod --image=<private-registry>/test-image:latest -n <your-namespace> 
+\ --restart=Never --image-pull-policy=Always
 ```
 ## 6. Update the Helm Chart to use the correct namespace
 ```
