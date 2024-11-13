@@ -1,4 +1,10 @@
 # Adding a Pull Secret to OpenShift .kube Directory For Local Helm Charts
+
+The ~/.kube directory typically contains the kubeconfig file for accessing a Kubernetes cluster but is not intended to hold image pull secrets directly. However, you can work around this limitation by setting up your pull secrets in a way that Kubernetes or OpenShift can access them while keeping them in your local .kube directory.
+
+* The pull secret itself doesn’t go directly in the kubeconfig file. Instead, Kubernetes and OpenShift use the imagePullSecrets associated with service accounts in the namespace where your Helm chart is deployed to authenticate and pull images.
+* Make sure the kubeconfig you are using has access to the namespace with the secret.
+
 ## 1. Create a Pull Secret.
 Generate a pull secret JSON file that contains your credentials for the private registry
 ```
